@@ -171,7 +171,7 @@
     <div class="body">
       <h3>NMOS Crosspoint V3 <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS</span></span></h3>
       <a class="repo" href="https://github.com/Gemini2350/nmos-crosspoint_v3">Gemini2350/nmos-crosspoint_v3</a>
-      <p>A web-based NMOS Controller for ST 2110, AES67 and MXL, forked from 3dmedium/nmos_crosspoint. It connects MXL Receivers to Senders by <code>mxl_flow_id</code>, and re-points a Receiver when its Sender moves to a new flow.</p>
+      <p>A web-based NMOS Controller for ST 2110, AES67 and MXL, forked from <a href="https://github.com/3dmedium/nmos_crosspoint">3dmedium/nmos_crosspoint</a>. It connects MXL Receivers to Senders by <code>mxl_flow_id</code>, and re-points a Receiver when its Sender moves to a new flow.</p>
       <div class="uses">Uses: its own IS-04 and IS-05 Controller</div>
     </div>
   </div>
@@ -256,6 +256,15 @@
   </div>
 
   <div class="project">
+    <div class="body">
+      <h3>DMF_Orchestrator <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS (WIP)</span></span></h3>
+      <a class="repo" href="https://github.com/Kokovec/DMF_Orchestrator">Kokovec/DMF_Orchestrator</a>
+      <p>A one-machine facility aligned with the EBU DMF Reference Architecture, built with Terraform and Ansible on k3s. Each production gets its own MXL domain with SwitchFrame and MXL test sources. Its flow agent registers MXL flows with an IS-04 Registry, but not yet as Senders. <a href="https://github.com/marquies/dmf-app-tally-gateway">marquies/dmf-app-tally-gateway</a> sends its SwitchFrame tally to WebSocket devices.</p>
+      <div class="uses">Uses: MXL SDK, SwitchFrame, NMOS Registry</div>
+    </div>
+  </div>
+
+  <div class="project">
     <div class="shot"><img src="images/switchframe-ui.png" alt="SwitchFrame switcher UI"></div>
     <div class="body">
       <h3>SwitchFrame <span class="badges"><span class="badge mxl">MXL</span></span></h3>
@@ -280,7 +289,7 @@
     <div class="body">
       <h3>mxl-domain-explorer <span class="badges"><span class="badge mxl">MXL</span></span></h3>
       <a class="repo" href="https://github.com/jonasohland/mxl-domain-explorer">jonasohland/mxl-domain-explorer</a>
-      <p>Statistics, previews and loudness graphs for the flows in each MXL domain, in Docker or as a Helm DaemonSet.</p>
+      <p>Statistics, previews and loudness graphs for the flows in each MXL domain, in Docker or as a Helm DaemonSet. <a href="https://github.com/jonasohland">Jonas Ohland</a> also publishes an HLS viewer, a Prometheus exporter, an MXL Fabrics proxy and Docker images and Helm charts for MXL.</p>
       <div class="uses">Uses: MXL</div>
     </div>
   </div>
@@ -330,6 +339,33 @@
       <a class="repo" href="https://github.com/cbcrc/mxl-hands-on">cbcrc/mxl-hands-on</a>
       <p>Mathieu Rochon's MXL workshop. Its exercises use eight browser-controlled Media Functions, published as containers: a test generator, a file player, an HLS gateway, WebRTC players and microphone capture, a frame-accurate input selector, an HTML5 graphics keyer and teleprompter, and a flow info GUI.</p>
       <div class="uses">Uses: MXL SDK, GStreamer</div>
+    </div>
+  </div>
+
+  <div class="project">
+    <div class="body">
+      <h3>CBC/Radio-Canada Media RDMA Lab <span class="badges"><span class="badge mxl">MXL</span></span></h3>
+      <a class="repo" href="https://github.com/cbcrc/media-rdma-lab">cbcrc/media-rdma-lab</a>
+      <p>Method and results for moving MXL grains between hosts over RDMA (RoCEv2) with MXL Fabrics, including multi-stream load tests with PFC and ECN profiling.</p>
+      <div class="uses">Uses: MXL SDK (MXL Fabrics)</div>
+    </div>
+  </div>
+
+  <div class="project">
+    <div class="body">
+      <h3>DMF Latency and Sync Visualizer</h3>
+      <a class="repo" href="https://github.com/cbcrc/DMF-Sync-Visualization">cbcrc/DMF-Sync-Visualization</a>
+      <p>A browser simulation by Simon Patenaude at CBC/Radio-Canada. You connect Media Functions between an ingress and an egress and watch grains move through ring buffers, to see where latency builds up and where overruns happen.</p>
+      <div class="uses">Uses: the MXL grain and ring buffer model (no MXL I/O)</div>
+    </div>
+  </div>
+
+  <div class="project">
+    <div class="body">
+      <h3>MXL Lab <span class="badges"><span class="badge mxl">MXL</span></span></h3>
+      <a class="repo" href="https://github.com/mykeman/MXL-Lab">mykeman/MXL-Lab</a>
+      <p>A self-contained Docker lab on one machine. It takes an NDI source into MXL flows, crops a 9:16 frame that follows faces, and sends the pictures out as NDI and the audio as AES67 with PTP, all controlled from a web GUI.</p>
+      <div class="uses">Uses: MXL SDK GStreamer elements</div>
     </div>
   </div>
 
