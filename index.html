@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open-Source Software for MXL and NMOS</title>
+<title>Awesome DMF: Open-Source Software for MXL and NMOS</title>
 <style>
   :root {
     --fg: #1d2330;
@@ -25,7 +25,7 @@
   header, main { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
   header { padding-top: 32px; }
   h1 { font-size: 30px; margin: 0 0 4px; }
-  h2 { font-size: 22px; margin: 40px 0 12px; }
+  h2, main > h3 { font-size: 22px; margin: 40px 0 12px; }
   header p { color: var(--muted); margin: 0; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
@@ -40,7 +40,7 @@
     border-radius: 8px;
     padding: 14px 16px;
   }
-  .lib h3 { font-size: 17px; margin: 0 0 2px; }
+  .lib h4 { font-size: 17px; margin: 0 0 2px; }
   .lib .repo { font-family: ui-monospace, monospace; font-size: 13px; }
   .lib p { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
   .projects {
@@ -71,7 +71,7 @@
   }
   .project .shot.light { background: #fff; border-bottom: 1px solid var(--line); }
   .project .body { padding: 12px 16px 16px; }
-  .project h3 { font-size: 17px; margin: 0; }
+  .project h4 { font-size: 17px; margin: 0; }
   .project .repo { font-family: ui-monospace, monospace; font-size: 13px; }
   .project p { margin: 8px 0 0; font-size: 14px; }
   .uses { margin-top: 10px; font-size: 13px; color: var(--muted); }
@@ -90,14 +90,36 @@
   .mxl { background: var(--mxl); }
   .nmos { background: var(--nmos); }
   .legend { font-size: 14px; color: var(--muted); margin: 20px 0 12px; line-height: 1.9; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  header h2 { margin: 0 0 4px; }
+  header .supporter img { height: 64px; display: block; }
+  .refs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+  }
+  .refs section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .refs h3 { font-size: 17px; margin: 0 0 6px; }
+  .refs ul { margin: 0; padding-left: 18px; font-size: 14px; }
+  .refs li { margin: 4px 0; }
+  .tag { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
   footer { max-width: 1280px; margin: 40px auto; padding: 0 24px; font-size: 13px; color: var(--muted); }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Open-Source Software for MXL and NMOS</h1>
-  <p>Libraries that implement MXL and NMOS, and projects built on them. December 2026.</p>
+  <div>
+    <h1>Awesome DMF</h1>
+    <h2>Open-Source Software for MXL and NMOS</h2>
+    <p>Libraries that implement MXL and NMOS, and projects built on them. December 2026. See also <a href="#background">Background and Specifications</a>.</p>
+  </div>
+  <a class="supporter" href="https://www.amwa.tv/jtdmf/dmf-supporters"><img src="images/dmf-supporter-logo.svg" alt="DMF Supporter"></a>
 </header>
 
 <main>
@@ -108,58 +130,58 @@
   <span class="badge nmos">NMOS (WIP)</span> NMOS for MXL is partly done or planned.
 </p>
 
-<h2>Libraries and Tools</h2>
+<h3>Libraries and Tools</h3>
 <div class="libs">
   <div class="lib">
-    <h3>MXL SDK <span class="badges"><span class="badge mxl">MXL</span></span></h3>
+    <h4>MXL SDK <span class="badges"><span class="badge mxl">MXL</span></span></h4>
     <a class="repo" href="https://github.com/dmf-mxl/mxl">dmf-mxl/mxl</a>
     <p>The Media eXchange Layer SDK from the EBU DMF project: shared-memory flows and grains, MXL Fabrics replication, Rust bindings, and the GStreamer <code>mxlsrc</code> and <code>mxlsink</code> elements.</p>
     <p><a href="https://github.com/dmf-mxl/mxl/blob/main/docs/Tools.md">Tools</a>: <code>mxl-info</code>, a test source, file player and sink, video and data probes, and MXL Fabrics utilities.</p>
   </div>
   <div class="lib">
-    <h3>nmos-cpp <span class="badges"><span class="badge nmos">NMOS</span></span></h3>
+    <h4>nmos-cpp <span class="badges"><span class="badge nmos">NMOS</span></span></h4>
     <a class="repo" href="https://github.com/sony/nmos-cpp">sony/nmos-cpp</a>
     <p>NMOS Registry and Node implementation in C++, including BCP-007-03 MXL Senders and Receivers.</p>
   </div>
   <div class="lib">
-    <h3>nmos-js <span class="badges"><span class="badge nmos">NMOS</span></span></h3>
+    <h4>nmos-js <span class="badges"><span class="badge nmos">NMOS</span></span></h4>
     <a class="repo" href="https://github.com/sony/nmos-js">sony/nmos-js</a>
     <p>NMOS Client in JavaScript: a browser for all NMOS resources, including MXL Senders and Receivers, with an IS-05 staging and activation form.</p>
   </div>
   <div class="lib">
-    <h3>NvNmos <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS</span></span></h3>
+    <h4>NvNmos <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS</span></span></h4>
     <a class="repo" href="https://github.com/NVIDIA/nvnmos">NVIDIA/nvnmos</a>
     <p>C API for adding an NMOS Node to a media application, the <code>nvnmosd</code> daemon with a gRPC API, and the GStreamer elements <code>nmossink</code> and <code>nmossrc</code> for ST 2110 and MXL.</p>
   </div>
   <div class="lib">
-    <h3>mxl-nmos <span class="badges"><span class="badge nmos">NMOS</span></span></h3>
+    <h4>mxl-nmos <span class="badges"><span class="badge nmos">NMOS</span></span></h4>
     <a class="repo" href="https://github.com/LeeO86/mxl-nmos">LeeO86/mxl-nmos</a>
     <p>Rust crate implementing an NMOS Node for MXL Media Functions: IS-04 v1.3, IS-05 v1.2 and BCP-007-03.</p>
   </div>
   <div class="lib">
-    <h3>mxl-utils <span class="badges"><span class="badge mxl">MXL</span></span></h3>
+    <h4>mxl-utils <span class="badges"><span class="badge mxl">MXL</span></span></h4>
     <a class="repo" href="https://github.com/jonasohland/mxl-utils">jonasohland/mxl-utils</a>
     <p>Go packages that read MXL domains and flows directly from the filesystem, without linking the MXL C library.</p>
   </div>
   <div class="lib">
-    <h3>Media Function Operator Kit <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS</span></span></h3>
+    <h4>Media Function Operator Kit <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS</span></span></h4>
     <a class="repo" href="https://github.com/NVIDIA/media-function-operator-kit">NVIDIA/media-function-operator-kit</a>
     <p>Reusable Kubernetes API types for Media Function operators, with an example operator whose Media Functions use MXL with NMOS or static flow IDs.</p>
   </div>
   <div class="lib">
-    <h3>AMWA NMOS Testing Tool <span class="badges"><span class="badge nmos">NMOS</span></span></h3>
+    <h4>AMWA NMOS Testing Tool <span class="badges"><span class="badge nmos">NMOS</span></span></h4>
     <a class="repo" href="https://github.com/AMWA-TV/nmos-testing">AMWA-TV/nmos-testing</a>
     <p>Conformance tests for NMOS implementations, including the BCP-007-03-01 test suite for MXL Nodes.</p>
   </div>
 </div>
 
-<h2>Projects Using Them</h2>
+<h3>Projects Using Them</h3>
 <div class="projects">
 
   <div class="project">
     <div class="shot light"><img src="images/nmos-js-connections-matrix-hover.png" alt="nmos-js Connections matrix with MXL Senders and Receivers"></div>
     <div class="body">
-      <h3>nmos-js Connections Matrix <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS</span></span></h3>
+      <h4>nmos-js Connections Matrix <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS</span></span></h4>
       <a class="repo" href="https://github.com/sony/nmos-js">sony/nmos-js</a>
       <p>A matrix of Senders against Receivers, grouped by Device. Selecting a cell connects that Receiver to that Sender with an IS-05 activation, and ticks show the active connections.</p>
       <div class="uses">Uses: nmos-js</div>
@@ -169,7 +191,7 @@
   <div class="project">
     <div class="shot"><img src="images/nmos-crosspoint-v3-banner.svg" alt="NMOS Crosspoint V3 banner"></div>
     <div class="body">
-      <h3>NMOS Crosspoint V3 <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS</span></span></h3>
+      <h4>NMOS Crosspoint V3 <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS</span></span></h4>
       <a class="repo" href="https://github.com/Gemini2350/nmos-crosspoint_v3">Gemini2350/nmos-crosspoint_v3</a>
       <p>A web-based NMOS Controller for ST 2110, AES67 and MXL, forked from <a href="https://github.com/3dmedium/nmos_crosspoint">3dmedium/nmos_crosspoint</a>. It connects MXL Receivers to Senders by <code>mxl_flow_id</code>, and re-points a Receiver when its Sender moves to a new flow.</p>
       <div class="uses">Uses: its own IS-04 and IS-05 Controller</div>
@@ -179,7 +201,7 @@
   <div class="project">
     <div class="shot"><img src="images/mxl-stack-multiviewer.png" alt="mxl-multiviewer web UI"></div>
     <div class="body">
-      <h3>mxl-stack: Multiviewer <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS</span></span></h3>
+      <h4>mxl-stack: Multiviewer <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS</span></span></h4>
       <a class="repo" href="https://github.com/LeeO86/mxl-stack">LeeO86/mxl-stack</a>
       <p>A family of MXL Media Functions by Adrian Hilber: ST 2110, SRT and SDI gateways, vision and audio mixers, replay, graphics and multiviewer, each a container with a web UI.</p>
       <div class="uses">Uses: MXL SDK, nmos-cpp</div>
@@ -189,7 +211,7 @@
   <div class="project">
     <div class="shot"><img src="images/mxl-stack-audio-mixer.png" alt="mxl-audio-mixer web UI"></div>
     <div class="body">
-      <h3>mxl-stack: Audio Mixer <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS</span></span></h3>
+      <h4>mxl-stack: Audio Mixer <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS</span></span></h4>
       <a class="repo" href="https://github.com/LeeO86/mxl-audio-mixer">LeeO86/mxl-audio-mixer</a>
       <p>Broadcast audio engine for MXL in Rust: matrix, channel strips, DSP, loudness and control room.</p>
       <div class="uses">Uses: MXL SDK, mxl-nmos</div>
@@ -199,7 +221,7 @@
   <div class="project">
     <div class="shot"><img src="images/flowxer.png" alt="FlowXer vision mixer control panel"></div>
     <div class="body">
-      <h3>FlowXer <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS</span></span></h3>
+      <h4>FlowXer <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS</span></span></h4>
       <a class="repo" href="https://github.com/Firesh0ot/FlowXer">Firesh0ot/FlowXer</a>
       <p>GPU vision mixer for MXL with MEs, keyers, transitions and a web control panel. Its own Python NMOS Node is tested with the BCP-007-03-01 suite.</p>
       <div class="uses">Uses: MXL SDK, own NMOS Node</div>
@@ -209,7 +231,7 @@
   <div class="project">
     <div class="shot"><img src="images/gst-nmos-rs-producer.png" alt="GStreamer pipeline graph with nmossink elements writing MXL flows"></div>
     <div class="body">
-      <h3>NvNmos GStreamer Elements <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS</span></span></h3>
+      <h4>NvNmos GStreamer Elements <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS</span></span></h4>
       <a class="repo" href="https://github.com/NVIDIA/nvnmos">NVIDIA/nvnmos</a>
       <p>A GStreamer pipeline where two <code>nmossink</code> elements register MXL Senders and write the video and audio flows with <code>mxlsink</code>.</p>
       <div class="uses">Uses: NvNmos, nmos-cpp, MXL SDK GStreamer elements</div>
@@ -218,7 +240,7 @@
 
   <div class="project">
     <div class="body">
-      <h3>mxl-nmos-c-example <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS</span></span></h3>
+      <h4>mxl-nmos-c-example <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS</span></span></h4>
       <a class="repo" href="https://github.com/garethsb/mxl-nmos-c-example">garethsb/mxl-nmos-c-example</a>
       <p>Example applications that link the MXL SDK and NvNmos C APIs. The producer writes 1080p25 v210 colour bars and stereo float32 tone into an MXL domain and hosts an NMOS Node. The consumer hosts a second Node and reads those flows after an IS-05 activation.</p>
       <div class="uses">Uses: MXL SDK, NvNmos</div>
@@ -228,7 +250,7 @@
   <div class="project">
     <div class="shot"><img src="images/mxl-switcher-ui.png" alt="mxl-switcher browser UI with preview, program and multiview"></div>
     <div class="body">
-      <h3>mxl-switcher <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS (WIP)</span></span></h3>
+      <h4>mxl-switcher <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS (WIP)</span></span></h4>
       <a class="repo" href="https://github.com/guycochran/mxl-switcher">guycochran/mxl-switcher</a>
       <p>Office Hours Global's open DMF/MXL production lab, shown live at IBC 2026. Its IS-04 Node presents MXL flows as BCP-007-03 Senders and Receivers; IS-05 is the next step.</p>
       <div class="uses">Uses: MXL SDK, own IS-04 Node, nmos-cpp or easy-nmos Registry</div>
@@ -238,7 +260,7 @@
   <div class="project">
     <div class="shot light"><img src="images/dmf-cms-media-workloads.png" alt="DMF Console Media Workloads page"></div>
     <div class="body">
-      <h3>dmfdeploy DMF Console <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS (WIP)</span></span></h3>
+      <h4>dmfdeploy DMF Console <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS (WIP)</span></span></h4>
       <a class="repo" href="https://github.com/dmfdeploy">github.com/dmfdeploy</a>
       <p>Prototype DMF platform on k3s with NetBox, AWX and OpenBao. It deploys nmos-cpp; NMOS discovery of its MXL Media Functions is planned.</p>
       <div class="uses">Uses: nmos-cpp</div>
@@ -248,7 +270,7 @@
   <div class="project">
     <div class="shot"><img src="images/open-media-platform-hero.png" alt="OpenMediaPlatform overview graphic"></div>
     <div class="body">
-      <h3>OpenMediaPlatform <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS (WIP)</span></span></h3>
+      <h4>OpenMediaPlatform <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS (WIP)</span></span></h4>
       <a class="repo" href="https://github.com/infantilo/open-media-platform">infantilo/open-media-platform</a>
       <p>Modular broadcast platform with a Go orchestrator and Media Function Nodes that exchange media over MXL. Its Nodes register BCP-007-03 Senders and Receivers; IS-05 for MXL Senders is still to come.</p>
       <div class="uses">Uses: MXL SDK, own NMOS Nodes, nmos-cpp Registry</div>
@@ -257,7 +279,7 @@
 
   <div class="project">
     <div class="body">
-      <h3>DMF_Orchestrator <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS (WIP)</span></span></h3>
+      <h4>DMF_Orchestrator <span class="badges"><span class="badge mxl">MXL</span><span class="badge nmos">NMOS (WIP)</span></span></h4>
       <a class="repo" href="https://github.com/Kokovec/DMF_Orchestrator">Kokovec/DMF_Orchestrator</a>
       <p>A one-machine facility aligned with the EBU DMF Reference Architecture, built with Terraform and Ansible on k3s. Each production gets its own MXL domain with SwitchFrame and MXL test sources. Its flow agent registers MXL flows with an IS-04 Registry, but not yet as Senders. <a href="https://github.com/marquies/dmf-app-tally-gateway">marquies/dmf-app-tally-gateway</a> sends its SwitchFrame tally to WebSocket devices.</p>
       <div class="uses">Uses: MXL SDK, SwitchFrame, NMOS Registry</div>
@@ -267,7 +289,7 @@
   <div class="project">
     <div class="shot"><img src="images/switchframe-ui.png" alt="SwitchFrame switcher UI"></div>
     <div class="body">
-      <h3>SwitchFrame <span class="badges"><span class="badge mxl">MXL</span></span></h3>
+      <h4>SwitchFrame <span class="badges"><span class="badge mxl">MXL</span></span></h4>
       <a class="repo" href="https://github.com/mattlamb99/switchframe">mattlamb99/switchframe</a>
       <p>Server-side live video switcher in Go, with browsers as control surfaces. MXL sources and program output are V210 video and float32 audio; it finds MXL flows by reading the MXL domain. Its NMOS support covers ST 2110 only.</p>
       <div class="uses">Uses: MXL SDK (via cgo)</div>
@@ -277,7 +299,7 @@
   <div class="project">
     <div class="shot light"><img src="images/easy-mxl-domains.png" alt="EASY MXL domains page"></div>
     <div class="body">
-      <h3>EASY MXL <span class="badges"><span class="badge mxl">MXL</span></span></h3>
+      <h4>EASY MXL <span class="badges"><span class="badge mxl">MXL</span></span></h4>
       <a class="repo" href="https://github.com/CLOUDflex-broadcast/easy-mxl">CLOUDflex-broadcast/easy-mxl</a>
       <p>Web tool for a Docker host that creates MXL domains, launches MXL Media Functions from a catalog and shows live flow status.</p>
       <div class="uses">Uses: MXL SDK</div>
@@ -287,7 +309,7 @@
   <div class="project">
     <div class="shot"><img src="images/mxl-domain-explorer.webp" alt="mxl-domain-explorer with flow list, previews and statistics"></div>
     <div class="body">
-      <h3>mxl-domain-explorer <span class="badges"><span class="badge mxl">MXL</span></span></h3>
+      <h4>mxl-domain-explorer <span class="badges"><span class="badge mxl">MXL</span></span></h4>
       <a class="repo" href="https://github.com/jonasohland/mxl-domain-explorer">jonasohland/mxl-domain-explorer</a>
       <p>Statistics, previews and loudness graphs for the flows in each MXL domain, in Docker or as a Helm DaemonSet. <a href="https://github.com/jonasohland">Jonas Ohland</a> also publishes an HLS viewer, a Prometheus exporter, an MXL Fabrics proxy and Docker images and Helm charts for MXL.</p>
       <div class="uses">Uses: MXL</div>
@@ -296,7 +318,7 @@
 
   <div class="project">
     <div class="body">
-      <h3>MXL API Bench <span class="badges"><span class="badge mxl">MXL</span></span></h3>
+      <h4>MXL API Bench <span class="badges"><span class="badge mxl">MXL</span></span></h4>
       <a class="repo" href="https://github.com/cbcrc/mxl-api-bench">cbcrc/mxl-api-bench</a>
       <p>Mathieu Rochon's bench tool for the MXL SDK. From a web UI, it runs any of the 42 MXL C API calls in parallel lanes, step by step or paced to the media clock, and measures latency. CBC publishes its measurement studies in <a href="https://github.com/cbcrc/dmf-data">cbcrc/dmf-data</a>.</p>
       <div class="uses">Uses: MXL SDK</div>
@@ -306,7 +328,7 @@
   <div class="project">
     <div class="shot light"><img src="images/mxl-k8s-dmf-coverage.svg" alt="mxl-k8s DMF coverage diagram"></div>
     <div class="body">
-      <h3>mxl-k8s <span class="badges"><span class="badge mxl">MXL</span></span></h3>
+      <h4>mxl-k8s <span class="badges"><span class="badge mxl">MXL</span></span></h4>
       <a class="repo" href="https://github.com/qvest-digital/mxl-k8s">qvest-digital/mxl-k8s</a>
       <p>Qvest's Kubernetes control plane for MXL, which makes cross-node flow mirroring over MXL Fabrics a cluster feature.</p>
       <div class="uses">Uses: MXL SDK (MXL Fabrics)</div>
@@ -316,7 +338,7 @@
   <div class="project">
     <div class="shot"><img src="images/obs-mxl-input.png" alt="OBS Studio MXL Flow Source properties with a flow selected from the domain"></div>
     <div class="body">
-      <h3>OBS Studio MXL Plugins <span class="badges"><span class="badge mxl">MXL</span></span></h3>
+      <h4>OBS Studio MXL Plugins <span class="badges"><span class="badge mxl">MXL</span></span></h4>
       <a class="repo" href="https://github.com/samisb/obs-mxl-plugin">samisb/obs-mxl-plugin</a>
       <p>OBS Studio plugins that take MXL flows as sources and write OBS output as MXL flows. Forks by <a href="https://github.com/JohannesItten/obs-mxl-plugin">Johannes Itten</a> and <a href="https://github.com/LeeO86/obs-mxl-plugin">Adrian Hilber</a> add MXL audio input and output.</p>
       <div class="uses">Uses: MXL SDK</div>
@@ -326,7 +348,7 @@
   <div class="project">
     <div class="shot"><img src="images/cbc-ffmpeg-mxl-diag-monitor.png" alt="FFmpeg MXL diagnostic monitor"></div>
     <div class="body">
-      <h3>CBC/Radio-Canada FFmpeg with MXL <span class="badges"><span class="badge mxl">MXL</span></span></h3>
+      <h4>CBC/Radio-Canada FFmpeg with MXL <span class="badges"><span class="badge mxl">MXL</span></span></h4>
       <a class="repo" href="https://github.com/cbcrc/FFmpeg/tree/dmf-mxl/master">cbcrc/FFmpeg</a>
       <p>An FFmpeg fork that reads and writes MXL audio and video flows as an FFmpeg demuxer and muxer. The build guide <a href="https://github.com/cbcrc/guidance-for-building-ffmpeg-with-mxl">cbcrc/guidance-for-building-ffmpeg-with-mxl</a> adds containers, ST 2110 to MXL demos and the diagnostic monitor shown here.</p>
       <div class="uses">Uses: MXL SDK</div>
@@ -335,7 +357,7 @@
 
   <div class="project">
     <div class="body">
-      <h3>CBC/Radio-Canada MXL Hands-On <span class="badges"><span class="badge mxl">MXL</span></span></h3>
+      <h4>CBC/Radio-Canada MXL Hands-On <span class="badges"><span class="badge mxl">MXL</span></span></h4>
       <a class="repo" href="https://github.com/cbcrc/mxl-hands-on">cbcrc/mxl-hands-on</a>
       <p>Mathieu Rochon's MXL workshop. Its exercises use eight browser-controlled Media Functions, published as containers: a test generator, a file player, an HLS gateway, WebRTC players and microphone capture, a frame-accurate input selector, an HTML5 graphics keyer and teleprompter, and a flow info GUI.</p>
       <div class="uses">Uses: MXL SDK, GStreamer</div>
@@ -344,7 +366,7 @@
 
   <div class="project">
     <div class="body">
-      <h3>CBC/Radio-Canada Media RDMA Lab <span class="badges"><span class="badge mxl">MXL</span></span></h3>
+      <h4>CBC/Radio-Canada Media RDMA Lab <span class="badges"><span class="badge mxl">MXL</span></span></h4>
       <a class="repo" href="https://github.com/cbcrc/media-rdma-lab">cbcrc/media-rdma-lab</a>
       <p>Method and results for moving MXL grains between hosts over RDMA (RoCEv2) with MXL Fabrics, including multi-stream load tests with PFC and ECN profiling.</p>
       <div class="uses">Uses: MXL SDK (MXL Fabrics)</div>
@@ -353,7 +375,7 @@
 
   <div class="project">
     <div class="body">
-      <h3>DMF Latency and Sync Visualizer</h3>
+      <h4>DMF Latency and Sync Visualizer</h4>
       <a class="repo" href="https://github.com/cbcrc/DMF-Sync-Visualization">cbcrc/DMF-Sync-Visualization</a>
       <p>A browser simulation by Simon Patenaude at CBC/Radio-Canada. You connect Media Functions between an ingress and an egress and watch grains move through ring buffers, to see where latency builds up and where overruns happen.</p>
       <div class="uses">Uses: the MXL grain and ring buffer model (no MXL I/O)</div>
@@ -362,7 +384,7 @@
 
   <div class="project">
     <div class="body">
-      <h3>MXL Lab <span class="badges"><span class="badge mxl">MXL</span></span></h3>
+      <h4>MXL Lab <span class="badges"><span class="badge mxl">MXL</span></span></h4>
       <a class="repo" href="https://github.com/mykeman/MXL-Lab">mykeman/MXL-Lab</a>
       <p>A self-contained Docker lab on one machine. It takes an NDI source into MXL flows, crops a 9:16 frame that follows faces, and sends the pictures out as NDI and the audio as AES67 with PTP, all controlled from a web GUI.</p>
       <div class="uses">Uses: MXL SDK GStreamer elements</div>
@@ -372,7 +394,7 @@
   <div class="project">
     <div class="shot light"><img src="images/intel-crm-observability.svg" alt="Observability architecture of the JT-DMF Kubernetes reference recipe"></div>
     <div class="body">
-      <h3>Intel JT-DMF Kubernetes Reference Recipe <span class="badges"><span class="badge mxl">MXL</span></span></h3>
+      <h4>Intel JT-DMF Kubernetes Reference Recipe <span class="badges"><span class="badge mxl">MXL</span></span></h4>
       <a class="repo" href="https://github.com/OpenVisualCloud/Media-Transport-Library/tree/CRM-k8s-refrence-recipe">OpenVisualCloud/Media-Transport-Library</a>
       <p>The IN-003 example that profiles the CBC FFmpeg-MXL container as decoder and encoder Pods and generates a JT-DMF CRM manifest from the results. On the reference machine, Kubernetes CPU placement alone raises density from 12 to 20 streams.</p>
       <div class="uses">Uses: CBC FFmpeg with MXL, Intel RDT</div>
@@ -382,12 +404,66 @@
   <div class="project">
     <div class="shot light"><img src="images/riedel-crm-pod-claims.png" alt="Riedel slide translating CRM resource requirements into Kubernetes resource claims"></div>
     <div class="body">
-      <h3>Riedel MXL Sink Demo <span class="badges"><span class="badge mxl">MXL</span></span></h3>
+      <h4>Riedel MXL Sink Demo <span class="badges"><span class="badge mxl">MXL</span></span></h4>
       <a class="repo" href="https://github.com/AMWA-TV/in-003/tree/main/examples/riedel-mxl-sink-demo">AMWA-TV/in-003</a>
       <p>The IN-003 example that runs the MXL SDK's <code>mxl-gst-testsrc</code> and <code>mxl-gst-sink</code> as Kubernetes Pods. A memory-throughput DRA driver turns the sink's CRM requirements into a Kubernetes resource claim.</p>
       <div class="uses">Uses: MXL SDK examples, <a href="https://github.com/dtrembl/mem-throughput-dra-driver">dtrembl/mem-throughput-dra-driver</a></div>
     </div>
   </div>
+
+</div>
+
+<h2 id="background">Background and Specifications</h2>
+<div class="refs">
+
+  <section>
+    <h3>Organisations</h3>
+    <ul>
+      <li><a href="https://www.amwa.tv/jtdmf">JT-DMF</a>, the joint AMWA and EBU task force for Dynamic Media Facilities, and its <a href="https://www.amwa.tv/jtdmf/dmf-supporters">DMF Supporters</a></li>
+      <li><a href="https://tech.ebu.ch/dmf/ra">EBU DMF Reference Architecture</a></li>
+      <li><a href="https://www.amwa.tv/">AMWA</a> and the <a href="https://www.ebu.ch/">EBU</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>JT-DMF IN Documents</h3>
+    <ul>
+      <li><a href="https://specs.amwa.tv/in-001/">IN-001</a> API Requirements – Control of MXL</li>
+      <li><a href="https://specs.amwa.tv/in-002/">IN-002</a> Time and Identity in the Dynamic Media Facility</li>
+      <li><a href="https://specs.amwa.tv/in-003/">IN-003</a> Compute Resource Management Manifest and Examples <span class="tag">WIP</span></li>
+      <li><a href="https://specs.amwa.tv/in-004/">IN-004</a> Flow Orchestration and Monitoring Requirements <span class="tag">WIP</span></li>
+      <li><a href="https://specs.amwa.tv/in-005/">IN-005</a> Principles of External Signal Ingress for DMF Media Workloads <span class="tag">WIP</span></li>
+      <li><a href="https://specs.amwa.tv/in-006/">IN-006</a> DMF Business User Stories <span class="tag">WIP</span></li>
+      <li><a href="https://specs.amwa.tv/in-007/">IN-007</a> DMF Security: Assets &amp; Requirements <span class="tag">WIP</span></li>
+      <li>All of them in the <a href="https://specs.amwa.tv/in-index/">IN index</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>MXL</h3>
+    <ul>
+      <li><a href="https://dmf-mxl.github.io/mxl/">MXL documentation</a></li>
+      <li><a href="https://github.com/dmf-mxl/mxl">MXL SDK repository</a></li>
+      <li><a href="https://github.com/dmf-mxl/mxl/wiki/awesome%E2%80%90mxl">awesome-mxl</a> wiki</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>NMOS</h3>
+    <ul>
+      <li><a href="https://specs.amwa.tv/nmos/">NMOS overview</a></li>
+      <li><a href="https://specs.amwa.tv/is-04/">IS-04</a> Discovery and Registration</li>
+      <li><a href="https://specs.amwa.tv/is-05/">IS-05</a> Device Connection Management</li>
+      <li><a href="https://specs.amwa.tv/is-08/">IS-08</a> Audio Channel Mapping</li>
+      <li><a href="https://specs.amwa.tv/is-12/">IS-12</a> Control Protocol</li>
+      <li><a href="https://specs.amwa.tv/is-13/">IS-13</a> Annotation <span class="tag">WIP</span></li>
+      <li><a href="https://specs.amwa.tv/is-14/">IS-14</a> Device Configuration</li>
+      <li><a href="https://specs.amwa.tv/bcp-002-01/">BCP-002-01</a> Natural Grouping and <a href="https://specs.amwa.tv/bcp-002-02/">BCP-002-02</a> Asset Distinguishing Information</li>
+      <li><a href="https://specs.amwa.tv/bcp-003-01/">BCP-003-01</a> Secure Communication and <a href="https://specs.amwa.tv/bcp-003-02/">BCP-003-02</a> Authorization</li>
+      <li><a href="https://specs.amwa.tv/bcp-007-03/">BCP-007-03</a> NMOS Support for MXL</li>
+      <li><a href="https://specs.amwa.tv/bcp-008-01/">BCP-008-01</a> and <a href="https://specs.amwa.tv/bcp-008-02/">BCP-008-02</a> Receiver and Sender Status Monitoring, the inspiration for an MXL equivalent</li>
+    </ul>
+  </section>
 
 </div>
 </main>
