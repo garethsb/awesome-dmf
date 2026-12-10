@@ -1,0 +1,18 @@
+name: Suggest a project
+description: Suggest another awesome DMF project for the list.
+title: "Suggest: "
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Project or repository link
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it a good addition to the Awesome DMF list?
+      description: For example, how it uses MXL or NMOS, and what it does for a Dynamic Media Facility.
+    validations:
+      required: true
